@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+    body{font-family:Inter,system-ui,-apple-system,sans-serif;margin:0;padding:28px;background:#fff;color:#111827;width:1100px}
+    h1{font-size:20px;margin:0 0 4px} p{margin:0 0 20px;color:#6b7280;font-size:13px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px}
+    .title{font-size:13px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+    .title span{color:#047857}
+    .line{display:grid;grid-template-columns:70px 1fr 90px;align-items:center;gap:8px;font-size:12px;margin:3px 0}
+    .line em{font-style:normal;color:#6b7280} .line b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+    .track{background:#f3f4f6;border-radius:4px;height:14px;overflow:hidden}
+    .fill{height:100%;border-radius:4px} .before{background:#b91c1c} .after{background:#2563eb}
+  </style></head><body>
+    <h1>StaffPulse: initial vs optimized</h1>
+    <p>Median of repeated runs, headless Chrome, 10,000 employee records. Shorter bars are better.</p>
+    <div class="grid">
+    <div class="metric">
+      <div class="title">Initial bundle for Employees route (gzip)<span>−63%</span></div>
+      <div class="line"><em>Initial</em><div class="track"><div class="fill before" style="width:100%"></div></div><b>167.5 KB</b></div>
+      <div class="line"><em>Optimized</em><div class="track"><div class="fill after" style="width:36.71641791044776%"></div></div><b>61.5 KB</b></div>
+    </div>
+    <div class="metric">
+      <div class="title">Time until table is interactive<span>−95%</span></div>
+      <div class="line"><em>Initial</em><div class="track"><div class="fill before" style="width:100%"></div></div><b>1428.3 ms</b></div>
+      <div class="line"><em>Optimized</em><div class="track"><div class="fill after" style="width:5.482041587901701%"></div></div><b>78.3 ms</b></div>
+    </div>
+    <div class="metric">
+      <div class="title">DOM nodes after load<span>−100%</span></div>
+      <div class="line"><em>Initial</em><div class="track"><div class="fill before" style="width:100%"></div></div><b>130117 </b></div>
+      <div class="line"><em>Optimized</em><div class="track"><div class="fill after" style="width:0.6%"></div></div><b>395 </b></div>
+    </div>
+    <div class="metric">
+      <div class="title">JS heap after load<span>−89%</span></div>
+      <div class="line"><em>Initial</em><div class="track"><div class="fill before" style="width:100%"></div></div><b>41 MB</b></div>
+      <div class="line"><em>Optimized</em><div class="track"><div class="fill after" style="width:11.463414634146343%"></div></div><b>4.7 MB</b></div>
+    </div>
+    <div class="metric">
+      <div class="title">React render time while idle (5 s)<span>−100%</span></div>
+      <div class="line"><em>Initial</em><div class="track"><div class="fill before" style="width:100%"></div></div><b>2820.2 ms</b></div>
+      <div class="line"><em>Optimized</em><div class="track"><div class="fill after" style="width:0.6%"></div></div><b>1.5 ms</b></div>
+    </div>
+    <div class="metric">
+      <div class="title">Avg. keystroke latency (search)<span>−91%</span></div>
+      <div class="line"><em>Initial</em><div class="track"><div class="fill before" style="width:100%"></div></div><b>196.6 ms</b></div>
+      <div class="line"><em>Optimized</em><div class="track"><div class="fill after" style="width:8.54526958290946%"></div></div><b>16.8 ms</b></div>
+    </div>
+    <div class="metric">
+      <div class="title">Sort by salary, click to paint<span>−99%</span></div>
+      <div class="line"><em>Initial</em><div class="track"><div class="fill before" style="width:100%"></div></div><b>2331 ms</b></div>
+      <div class="line"><em>Optimized</em><div class="track"><div class="fill after" style="width:0.8580008580008579%"></div></div><b>20 ms</b></div>
+    </div>
+    <div class="metric">
+      <div class="title">Select a row, click to paint<span>−99%</span></div>
+      <div class="line"><em>Initial</em><div class="track"><div class="fill before" style="width:100%"></div></div><b>642 ms</b></div>
+      <div class="line"><em>Optimized</em><div class="track"><div class="fill after" style="width:0.6230529595015576%"></div></div><b>4 ms</b></div>
+    </div>
+    <div class="metric">
+      <div class="title">Lighthouse TBT (mobile)<span>−100%</span></div>
+      <div class="line"><em>Initial</em><div class="track"><div class="fill before" style="width:100%"></div></div><b>232997.8 ms</b></div>
+      <div class="line"><em>Optimized</em><div class="track"><div class="fill after" style="width:0.6%"></div></div><b>0 ms</b></div>
+    </div>
+    <div class="metric">
+      <div class="title">Lighthouse LCP (mobile)<span>−16%</span></div>
+      <div class="line"><em>Initial</em><div class="track"><div class="fill before" style="width:100%"></div></div><b>2010.8 ms</b></div>
+      <div class="line"><em>Optimized</em><div class="track"><div class="fill after" style="width:84.29480803660235%"></div></div><b>1695 ms</b></div>
+    </div></div>
+  </body></html>

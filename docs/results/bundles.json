@@ -1,0 +1,16 @@
+{
+  "initial": {
+    "totalRaw": 589.5,
+    "totalGzip": 167.5,
+    "firstRouteRaw": 589.5,
+    "firstRouteGzip": 167.5,
+    "chunkCount": 1
+  },
+  "optimized": {
+    "totalRaw": 601.9,
+    "totalGzip": 173.5,
+    "firstRouteRaw": 184.3,
+    "firstRouteGzip": 61.5,
+    "chunkCount": 7
+  }
+}

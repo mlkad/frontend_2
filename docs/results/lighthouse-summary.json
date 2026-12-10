@@ -1,0 +1,82 @@
+{
+  "summary": {
+    "initial": {
+      "desktop": {
+        "score": 60,
+        "first-contentful-paint": 423.3,
+        "largest-contentful-paint": 508.1,
+        "total-blocking-time": 55247.8,
+        "speed-index": 16122.2,
+        "interactive": 61825.4,
+        "bootup-time": 47338.9,
+        "mainthread-work-breakdown": 64424.6,
+        "dom-size": 130108,
+        "total-byte-weight": 170.6
+      },
+      "mobile": {
+        "score": 58,
+        "first-contentful-paint": 1802.4,
+        "largest-contentful-paint": 2010.8,
+        "total-blocking-time": 232997.8,
+        "speed-index": 51601.4,
+        "interactive": 243664.5,
+        "bootup-time": 193862.5,
+        "mainthread-work-breakdown": 254466.5,
+        "dom-size": 130108,
+        "total-byte-weight": 170.6
+      }
+    },
+    "optimized": {
+      "desktop": {
+        "score": 100,
+        "first-contentful-paint": 348.3,
+        "largest-contentful-paint": 414.4,
+        "total-blocking-time": 0,
+        "speed-index": 348.3,
+        "interactive": 414.4,
+        "bootup-time": 0,
+        "mainthread-work-breakdown": 91.9,
+        "dom-size": 382,
+        "total-byte-weight": 65.4
+      },
+      "mobile": {
+        "score": 99,
+        "first-contentful-paint": 1373.8,
+        "largest-contentful-paint": 1695,
+        "total-blocking-time": 0,
+        "speed-index": 1373.8,
+        "interactive": 1695,
+        "bootup-time": 119.6,
+        "mainthread-work-breakdown": 315.9,
+        "dom-size": 382,
+        "total-byte-weight": 65.4
+      }
+    }
+  },
+  "failures": {
+    "initial": {
+      "desktop": {
+        "attempted": 3,
+        "succeeded": 3,
+        "errors": []
+      },
+      "mobile": {
+        "attempted": 3,
+        "succeeded": 3,
+        "errors": []
+      }
+    },
+    "optimized": {
+      "desktop": {
+        "attempted": 3,
+        "succeeded": 3,
+        "errors": []
+      },
+      "mobile": {
+        "attempted": 3,
+        "succeeded": 3,
+        "errors": []
+      }
+    }
+  }
+}
