@@ -1,0 +1,5 @@
+node_modules
+.DS_Store
+docs/results/.lighthouse-tmp
+docs/results/.lighthouse.log
+docs/.report.html

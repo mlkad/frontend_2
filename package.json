@@ -1,0 +1,21 @@
+{
+  "name": "staffpulse-performance-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm install && npm --prefix initial install && npm --prefix optimized install",
+    "build:all": "for v in initial optimized; do npm --prefix $v run build && npm --prefix $v run build:profile && npm --prefix $v run build:analyze; done",
+    "bench": "node bench/run-benchmark.js",
+    "lighthouse": "node bench/run-lighthouse.js",
+    "bundles": "node bench/bundle-report.js",
+    "screenshots": "node bench/screenshots.js",
+    "report": "node bench/report-pdf.js"
+  },
+  "devDependencies": {
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^12.8.2",
+    "marked": "^15.0.12",
+    "puppeteer-core": "^23.11.1"
+  }
+}
