@@ -7,10 +7,13 @@ import { ROOT, CHROME_PATH } from './common.js'
 
 const docsDir = path.join(ROOT, 'docs')
 const markdown = fs.readFileSync(path.join(docsDir, 'REPORT.md'), 'utf8')
-const body = marked.parse(markdown)
+const body = marked
+  .parse(markdown)
+  .replace(/<table>(?:(?!<\/table>)[\s\S])*?<img[\s\S]*?<\/table>/, '')
+  .replace(/<p><img src="screenshots\/comparison-chart\.png"[^>]*><\/p>/, '')
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
-  body { font-family: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #111827; }
+  @page { size: A4; margin: 13mm 14mm 14mm 14mm; }
+  body { font-family: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 9.3pt; line-height: 1.33; color: #111827; }
   h1 { font-size: 18pt; margin: 0 0 6pt; line-height: 1.2; }
   h2 { font-size: 12.5pt; margin: 12pt 0 5pt; border-bottom: 1px solid #e5e7eb; padding-bottom: 3pt; break-after: avoid; }
   h3 { font-size: 10.6pt; margin: 9pt 0 3pt; break-after: avoid; }
@@ -23,22 +26,26 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
   pre { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 6px; padding: 5pt 7pt; font-size: 7.9pt; line-height: 1.3; break-inside: avoid; white-space: pre-wrap; }
   pre code { background: none; padding: 0; }
   img { max-width: 100%; display: block; margin: 8pt auto; break-inside: avoid; }
-  .figures { break-before: page; }
-  .figures h2 { margin-top: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 10pt; }
+  .figure img { margin: 4pt auto; }
+  .figure img[src*="react-profiler"] { width: 100%; aspect-ratio: 1440 / 740; object-fit: cover; object-position: top; }
   .figure { break-inside: avoid; margin-bottom: 10pt; }
   .figure p { font-size: 9pt; color: #6b7280; text-align: center; margin: 2pt 0 0; }
 </style></head><body>${body}
 <section class="figures">
-  <h2>Appendix C. Selected screenshots</h2>
+  <h2>Appendix C. Figures</h2>
+  <div class="grid">
   ${[
-    ['initial-dashboard.png', 'Figure 1. Initial version, Employees page'],
-    ['optimized-dashboard.png', 'Figure 2. Optimized version, Employees page (identical UI)'],
-    ['initial-bundle-treemap.png', 'Figure 3. Initial bundle treemap: one chunk, Recharts included'],
-    ['optimized-bundle-treemap.png', 'Figure 4. Optimized bundle treemap: Recharts isolated in the Analytics chunk'],
+    ['react-profiler-initial.png', 'Figure 1. React Profiler, initial: a clock tick re-renders the whole tree'],
+    ['react-profiler-optimized.png', 'Figure 2. React Profiler, optimized: only LiveClock renders'],
+    ['performance-initial.png', 'Figure 3. Performance panel, initial: sort by salary'],
+    ['performance-optimized.png', 'Figure 4. Performance panel, optimized: sort by salary'],
+    ['initial-bundle-treemap.png', 'Figure 5. Initial bundle: one chunk, Recharts included'],
+    ['optimized-bundle-treemap.png', 'Figure 6. Optimized bundle: Recharts in the Analytics chunk'],
   ]
-    .filter(([file]) => fs.existsSync(path.join(docsDir, 'screenshots', file)))
-    .map(([file, caption]) => `<div class="figure"><img src="screenshots/${file}" style="max-height:300px"><p>${caption}</p></div>`)
+    .map(([file, caption]) => `<div class="figure"><img src="screenshots/${file}"><p>${caption}</p></div>`)
     .join('\n')}
+  </div>
 </section></body></html>`
 
 const htmlFile = path.join(docsDir, '.report.html')

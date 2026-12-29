@@ -25,7 +25,7 @@ Every number in this report was produced by scripts in `bench/` and can be repro
 
 | Tool | What it was used for |
 | --- | --- |
-| React DevTools Profiler | Finding which components re-render, how often, and why ("Why did this render?") |
+| React DevTools Profiler | Finding which components re-render, how long each commit takes, and what caused it |
 | React `<Profiler>` API with the `react-dom/profiling` build | Measuring render time (`actualDuration`) of every commit in a production build, without DevTools attached |
 | Render counters (`countRender`) | Counting how many times each component function runs during a scenario |
 | Chrome DevTools Performance panel | Long tasks, layout and paint cost, frame rate. Traces are saved in `docs/results/trace-*-sort.json` |
@@ -64,7 +64,7 @@ All of these are far above the 200 ms "good" threshold for INP. With the initial
 
 ### 3.2 Components responsible for unnecessary rendering
 
-The React Profiler data for an idle page shows one commit every second, and each commit re-renders the whole tree under `App`. The only state that changes on an idle page is `now`, the clock in `App`. In React DevTools the same commits appear in the Profiler timeline, and "Why did this render?" points to a hook change in `App` (see the manual screenshots in Appendix B). The render counters give the exact numbers:
+The React Profiler data for an idle page shows one commit every second, and each commit re-renders the whole tree under `App`. The only state that changes on an idle page is `now`, the clock in `App`. The React DevTools Profiler shows the same thing: a clock tick in the initial version takes about 745 ms and is caused by `App` (Figure 1), while in the optimized version it takes 0.2 ms and is caused by `LiveClock` (Figure 2). The Chrome Performance panel shows long tasks around the sort click with an INP of 1,668 ms before (Figure 3) and 17 ms after (Figure 4). The render counters give the exact numbers:
 
 | Component renders | Idle 5 s, initial | Idle 5 s, optimized | Select one row, initial | Select one row, optimized |
 | --- | ---: | ---: | ---: | ---: |
@@ -277,4 +277,11 @@ To profile manually with React DevTools, run `npm --prefix initial run dev` (or 
 
 ## Appendix B. Profiling artefacts
 
-Screenshots are in `docs/screenshots/`: both versions of the app, bundle treemaps, Lighthouse reports and the comparison chart. Chrome Performance traces of the sort interaction are in `docs/results/trace-*-sort.json`. React DevTools Profiler screenshots are saved as `docs/screenshots/react-profiler-*.png`.
+React DevTools Profiler recordings were taken on unminified development builds, using the DevTools interface from the `react-devtools-inline` package embedded under the app. The Performance panel screenshots show the traces in `docs/results/trace-*-sort.json`. These are separate recordings, so their timings differ from the medians in section 6.
+
+| | Initial | Optimized |
+| --- | --- | --- |
+| React Profiler, clock tick | ![](screenshots/react-profiler-initial.png) | ![](screenshots/react-profiler-optimized.png) |
+| Performance panel, sort | ![](screenshots/performance-initial.png) | ![](screenshots/performance-optimized.png) |
+
+A row click in the optimized version is shown in `docs/screenshots/react-profiler-optimized-click.png`. Screenshots of both versions, bundle treemaps, Lighthouse reports and the comparison chart are also in `docs/screenshots/`.
